@@ -199,7 +199,7 @@ def collect_herlev_samples(data_root: str) -> tuple[list[str], list[int]]:
         merged = DIR_TO_MERGED_LABEL.get(sub)
         if merged is None:
             continue
-        for fname in os.listdir(cls_dir):
+        for fname in sorted(os.listdir(cls_dir)):
             if fname.lower().endswith(".bmp") and not fname.lower().endswith("-d.bmp"):
                 all_img_paths.append(os.path.join(cls_dir, fname))
                 all_labels.append(merged)
