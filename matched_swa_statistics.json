@@ -1,0 +1,83 @@
+{
+  "n_test": 184,
+  "class_labels": [
+    "Normal",
+    "LSIL",
+    "HSIL+"
+  ],
+  "seed": 42,
+  "n_folds": 5,
+  "epochs_per_fold": 15,
+  "learning_rate": 1e-05,
+  "bn_calibration": "Same 733 CV images for both branches, unaugmented and in manifest order.",
+  "methods": {
+    "finetune_last": {
+      "correct": 163,
+      "accuracy": 0.8858695652173914,
+      "accuracy_wilson_95ci": [
+        0.8318273045391444,
+        0.9241293457738595
+      ],
+      "macro_f1": 0.8767449949218804,
+      "confusion_matrix": [
+        [
+          46,
+          0,
+          3
+        ],
+        [
+          0,
+          30,
+          6
+        ],
+        [
+          2,
+          10,
+          87
+        ]
+      ]
+    },
+    "finetune_swa": {
+      "correct": 164,
+      "accuracy": 0.8913043478260869,
+      "accuracy_wilson_95ci": [
+        0.8380769174316812,
+        0.9285270096462944
+      ],
+      "macro_f1": 0.8832962672248387,
+      "confusion_matrix": [
+        [
+          47,
+          0,
+          2
+        ],
+        [
+          0,
+          31,
+          5
+        ],
+        [
+          2,
+          11,
+          86
+        ]
+      ]
+    }
+  },
+  "swa_minus_last": {
+    "swa_correct_last_wrong": 2,
+    "swa_wrong_last_correct": 1,
+    "mcnemar_exact_two_sided_p": 1.0,
+    "accuracy_difference": 0.005434782608695652,
+    "accuracy_difference_paired_95ci": [
+      -0.010869565217391353,
+      0.021874999999998115
+    ],
+    "macro_f1_difference": 0.0065512723029582665,
+    "macro_f1_difference_paired_95ci": [
+      -0.01103836560800806,
+      0.027793970804521256
+    ],
+    "bootstrap": "10000 paired resamples, stratified by true class; seed 2026."
+  }
+}

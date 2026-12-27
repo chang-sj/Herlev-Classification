@@ -1,0 +1,199 @@
+{
+  "n_test": 184,
+  "split_seed": 42,
+  "class_labels": [
+    "Normal",
+    "LSIL",
+    "HSIL+"
+  ],
+  "resampling_unit": "test image, stratified by true class",
+  "bootstrap_reps": 10000,
+  "bootstrap_seed": 2026,
+  "original_swa_definition": "Original additional training plus weight averaging; matched fine-tuning is a separate experiment.",
+  "methods": {
+    "rgb": {
+      "correct": 159,
+      "fold_correct": [
+        156,
+        159,
+        153,
+        152,
+        153
+      ],
+      "accuracy": 0.8641304347826086,
+      "accuracy_wilson_95ci": [
+        0.8071203727810997,
+        0.9062471704720166
+      ],
+      "macro_f1": 0.8483492299220424,
+      "macro_f1_bootstrap_95ci": [
+        0.7922305827624447,
+        0.9006699978209064
+      ],
+      "confusion_matrix": [
+        [
+          46,
+          0,
+          3
+        ],
+        [
+          0,
+          26,
+          10
+        ],
+        [
+          2,
+          10,
+          87
+        ]
+      ]
+    },
+    "one_hot": {
+      "correct": 162,
+      "fold_correct": [
+        155,
+        151,
+        159,
+        159,
+        156
+      ],
+      "accuracy": 0.8804347826086957,
+      "accuracy_wilson_95ci": [
+        0.8256084836402642,
+        0.9197008899077679
+      ],
+      "macro_f1": 0.8681244464023328,
+      "macro_f1_bootstrap_95ci": [
+        0.8154892726321298,
+        0.9175406552144402
+      ],
+      "confusion_matrix": [
+        [
+          47,
+          0,
+          2
+        ],
+        [
+          0,
+          28,
+          8
+        ],
+        [
+          3,
+          9,
+          87
+        ]
+      ]
+    },
+    "region_gray": {
+      "correct": 168,
+      "fold_correct": [
+        161,
+        165,
+        161,
+        158,
+        160
+      ],
+      "accuracy": 0.9130434782608695,
+      "accuracy_wilson_95ci": [
+        0.8634258560641321,
+        0.9457671780737311
+      ],
+      "macro_f1": 0.9019300991131978,
+      "macro_f1_bootstrap_95ci": [
+        0.8553391901742418,
+        0.9444646697942236
+      ],
+      "confusion_matrix": [
+        [
+          48,
+          0,
+          1
+        ],
+        [
+          0,
+          29,
+          7
+        ],
+        [
+          2,
+          6,
+          91
+        ]
+      ]
+    },
+    "original_swa": {
+      "correct": 169,
+      "fold_correct": [
+        162,
+        166,
+        165,
+        163,
+        164
+      ],
+      "accuracy": 0.9184782608695652,
+      "accuracy_wilson_95ci": [
+        0.8698640135719263,
+        0.9499762973309088
+      ],
+      "macro_f1": 0.9097784754927613,
+      "macro_f1_bootstrap_95ci": [
+        0.8647199473707519,
+        0.9510640841364912
+      ],
+      "confusion_matrix": [
+        [
+          48,
+          0,
+          1
+        ],
+        [
+          0,
+          31,
+          5
+        ],
+        [
+          1,
+          8,
+          90
+        ]
+      ]
+    }
+  },
+  "comparisons": [
+    {
+      "method": "region_gray",
+      "reference": "one_hot",
+      "new_correct_reference_wrong": 7,
+      "new_wrong_reference_correct": 1,
+      "mcnemar_exact_two_sided_p": 0.0703125,
+      "accuracy_difference": 0.03260869565217391,
+      "accuracy_difference_paired_95ci": [
+        0.005434782608695676,
+        0.06521739130434778
+      ],
+      "macro_f1_difference": 0.033805652710865,
+      "macro_f1_difference_paired_95ci": [
+        0.002676208011361553,
+        0.06866082625269086
+      ]
+    },
+    {
+      "method": "original_swa",
+      "reference": "region_gray",
+      "new_correct_reference_wrong": 2,
+      "new_wrong_reference_correct": 1,
+      "mcnemar_exact_two_sided_p": 1.0,
+      "accuracy_difference": 0.005434782608695652,
+      "accuracy_difference_paired_95ci": [
+        -0.010869565217391353,
+        0.021739130434782705
+      ],
+      "macro_f1_difference": 0.007848376379563482,
+      "macro_f1_difference_paired_95ci": [
+        -0.011751033618496175,
+        0.03302946159688672
+      ]
+    }
+  ]
+}

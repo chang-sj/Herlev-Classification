@@ -1,0 +1,92 @@
+{
+  "dataset": "CCCID v2.0, main release",
+  "doi": "10.5281/zenodo.20807462",
+  "focal_plane_index": 5,
+  "evaluation_unit": "one central image per annotated focal stack",
+  "label_order": [
+    "NILM",
+    "LSIL",
+    "HSIL"
+  ],
+  "herlev_output_mapping": {
+    "Normal": "NILM",
+    "LSIL": "LSIL",
+    "HSIL+": "HSIL"
+  },
+  "included_stacks": 888,
+  "counts": {
+    "NILM": 568,
+    "LSIL": 159,
+    "HSIL": 161
+  },
+  "excluded_release_category": "SCC_Others",
+  "ensemble_members_per_method": 5,
+  "device": "NVIDIA A40",
+  "expert_cv": "checkpoints/expert",
+  "pgu_checkpoint": "code/pgu_net/weights/train_PG_256/best_model.pth",
+  "results": {
+    "rgb": {
+      "accuracy": 0.5574324324324325,
+      "macro_f1": 0.28318121934408114,
+      "confusion_matrix": [
+        [
+          480,
+          34,
+          54
+        ],
+        [
+          139,
+          4,
+          16
+        ],
+        [
+          150,
+          0,
+          11
+        ]
+      ]
+    },
+    "one_hot": {
+      "accuracy": 0.6002252252252253,
+      "macro_f1": 0.304396316396819,
+      "confusion_matrix": [
+        [
+          517,
+          15,
+          36
+        ],
+        [
+          145,
+          10,
+          4
+        ],
+        [
+          154,
+          1,
+          6
+        ]
+      ]
+    },
+    "region_gray": {
+      "accuracy": 0.5529279279279279,
+      "macro_f1": 0.32895303580235086,
+      "confusion_matrix": [
+        [
+          456,
+          49,
+          63
+        ],
+        [
+          126,
+          11,
+          22
+        ],
+        [
+          137,
+          0,
+          24
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "n_test": 184,
+  "class_labels": [
+    "Normal",
+    "LSIL",
+    "HSIL+"
+  ],
+  "methods": {
+    "one_hot": {
+      "correct": 162,
+      "accuracy": 0.8804347826086957,
+      "accuracy_wilson_95ci": [
+        0.8256084836402642,
+        0.9197008899077679
+      ],
+      "macro_f1": 0.8681244464023328,
+      "confusion_matrix": [
+        [
+          47,
+          0,
+          2
+        ],
+        [
+          0,
+          28,
+          8
+        ],
+        [
+          3,
+          9,
+          87
+        ]
+      ]
+    },
+    "region_gray": {
+      "correct": 168,
+      "accuracy": 0.9130434782608695,
+      "accuracy_wilson_95ci": [
+        0.8634258560641321,
+        0.9457671780737311
+      ],
+      "macro_f1": 0.9019300991131978,
+      "confusion_matrix": [
+        [
+          48,
+          0,
+          1
+        ],
+        [
+          0,
+          29,
+          7
+        ],
+        [
+          2,
+          6,
+          91
+        ]
+      ]
+    },
+    "region_mean": {
+      "correct": 162,
+      "accuracy": 0.8804347826086957,
+      "accuracy_wilson_95ci": [
+        0.8256084836402642,
+        0.9197008899077679
+      ],
+      "macro_f1": 0.8600998166774708,
+      "confusion_matrix": [
+        [
+          46,
+          1,
+          2
+        ],
+        [
+          0,
+          25,
+          11
+        ],
+        [
+          2,
+          6,
+          91
+        ]
+      ]
+    }
+  },
+  "comparisons": {
+    "region_mean_vs_one_hot": {
+      "gained": 5,
+      "lost": 5,
+      "mcnemar_exact_two_sided_p": 1.0,
+      "accuracy_difference": 0.0,
+      "accuracy_difference_paired_95ci": [
+        -0.03260869565217395,
+        0.03260869565217395
+      ],
+      "macro_f1_difference": -0.008024629724861954,
+      "macro_f1_difference_paired_95ci": [
+        -0.050382985233597355,
+        0.03043767261167176
+      ]
+    },
+    "region_gray_vs_region_mean": {
+      "gained": 9,
+      "lost": 3,
+      "mcnemar_exact_two_sided_p": 0.14599609375,
+      "accuracy_difference": 0.03260869565217391,
+      "accuracy_difference_paired_95ci": [
+        0.0,
+        0.07065217391304346
+      ],
+      "macro_f1_difference": 0.04183028243572695,
+      "macro_f1_difference_paired_95ci": [
+        -0.0030965552477147354,
+        0.0904182232694839
+      ]
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "n_test": 184,
+  "class_labels": [
+    "Normal",
+    "LSIL",
+    "HSIL+"
+  ],
+  "methods": {
+    "rgb": {
+      "correct": 159,
+      "accuracy": 0.8641304347826086,
+      "accuracy_wilson_95ci": [
+        0.8071203727810997,
+        0.9062471704720166
+      ],
+      "macro_f1": 0.8483492299220424,
+      "confusion_matrix": [
+        [
+          46,
+          0,
+          3
+        ],
+        [
+          0,
+          26,
+          10
+        ],
+        [
+          2,
+          10,
+          87
+        ]
+      ]
+    },
+    "one_hot": {
+      "correct": 159,
+      "accuracy": 0.8641304347826086,
+      "accuracy_wilson_95ci": [
+        0.8071203727810997,
+        0.9062471704720166
+      ],
+      "macro_f1": 0.8506458933403159,
+      "confusion_matrix": [
+        [
+          44,
+          0,
+          5
+        ],
+        [
+          0,
+          27,
+          9
+        ],
+        [
+          2,
+          9,
+          88
+        ]
+      ]
+    },
+    "region_gray": {
+      "correct": 165,
+      "accuracy": 0.8967391304347826,
+      "accuracy_wilson_95ci": [
+        0.8443592546195452,
+        0.9328919492234024
+      ],
+      "macro_f1": 0.8857921647812885,
+      "confusion_matrix": [
+        [
+          46,
+          0,
+          3
+        ],
+        [
+          0,
+          29,
+          7
+        ],
+        [
+          1,
+          8,
+          90
+        ]
+      ]
+    },
+    "original_swa": {
+      "correct": 166,
+      "accuracy": 0.9021739130434783,
+      "accuracy_wilson_95ci": [
+        0.8506764910480525,
+        0.9372219895598671
+      ],
+      "macro_f1": 0.8906804531804532,
+      "confusion_matrix": [
+        [
+          47,
+          0,
+          2
+        ],
+        [
+          0,
+          29,
+          7
+        ],
+        [
+          0,
+          9,
+          90
+        ]
+      ]
+    }
+  },
+  "comparisons": {
+    "region_gray_vs_one_hot": {
+      "gained": 7,
+      "lost": 1,
+      "mcnemar_exact_two_sided_p": 0.0703125,
+      "accuracy_difference": 0.03260869565217391,
+      "accuracy_difference_paired_95ci": [
+        0.005434782608695676,
+        0.06521739130434778
+      ],
+      "macro_f1_difference": 0.0351462714409726,
+      "macro_f1_difference_paired_95ci": [
+        0.006341761432439025,
+        0.06961038633857586
+      ]
+    }
+  }
+}

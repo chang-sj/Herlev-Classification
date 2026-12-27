@@ -1,0 +1,29 @@
+{
+  "n_test": 184,
+  "scores": {
+    "cytoplasm_dice": {
+      "n": 184,
+      "both_masks_empty": 0,
+      "mean": 0.8057069629290308,
+      "sd": 0.13986999458753357
+    },
+    "cytoplasm_iou": {
+      "n": 184,
+      "both_masks_empty": 0,
+      "mean": 0.6954019518189442,
+      "sd": 0.18049437025346918
+    },
+    "nucleus_dice": {
+      "n": 184,
+      "both_masks_empty": 0,
+      "mean": 0.9253937241150748,
+      "sd": 0.09980270798013416
+    },
+    "nucleus_iou": {
+      "n": 184,
+      "both_masks_empty": 0,
+      "mean": 0.8728388691834175,
+      "sd": 0.12850607537324277
+    }
+  }
+}

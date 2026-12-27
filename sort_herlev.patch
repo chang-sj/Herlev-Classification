@@ -1,0 +1,11 @@
+--- a/code/cervical_cell_classify/dataset_herlev.py
++++ b/code/cervical_cell_classify/dataset_herlev.py
+@@ -199,7 +199,7 @@
+         merged = DIR_TO_MERGED_LABEL.get(sub)
+         if merged is None:
+             continue
+-        for fname in os.listdir(cls_dir):
++        for fname in sorted(os.listdir(cls_dir)):
+             if fname.lower().endswith(".bmp") and not fname.lower().endswith("-d.bmp"):
+                 all_img_paths.append(os.path.join(cls_dir, fname))
+                 all_labels.append(merged)

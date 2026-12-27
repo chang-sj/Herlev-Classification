@@ -1,0 +1,150 @@
+{
+  "settings": {
+    "gpu": "NVIDIA A40",
+    "python": "3.11.13",
+    "torch": "2.6.0+cu118",
+    "torchvision": "0.21.0+cu118",
+    "torch_cuda": "11.8",
+    "cuda_visible_devices": "1",
+    "cpu_threads": 1,
+    "cpu_cgroup_v2_max": "300000 100000",
+    "pgu_checkpoint": "code/pgu_net/weights/train_PG_256/best_model.pth",
+    "precision": "model/tensors FP32 without autocast",
+    "matmul_tf32": false,
+    "cudnn_tf32": true,
+    "batch_size": 1,
+    "warmup_per_scenario": 20,
+    "classification_only_boundary": "prepared in-memory CPU batch to device, forward passes, softmax and probability averaging",
+    "end_to_end_boundary": "decoded in-memory RGB, resize/normalization, PGU and mask conversion when applicable, classifier preprocessing and five-model average",
+    "excluded": "disk I/O, model loading, warmup, and output-file writes",
+    "memory": "maximum allocated CUDA tensor memory, including resident models"
+  },
+  "scenarios": {
+    "rgb_classifier_1fold": {
+      "measured_images": 184,
+      "median_ms": 4.447526298463345,
+      "p95_ms": 4.482364933937788,
+      "peak_allocated_mib": 107.90478515625,
+      "cpu_cgroup_throttling_delta": {
+        "nr_periods": 11,
+        "nr_throttled": 5,
+        "throttled_usec": 2459062
+      },
+      "classifier_models": 1,
+      "classifier_parameters_total": 23514179,
+      "pgu_parameters": 0
+    },
+    "rgb_classifier_5fold": {
+      "measured_images": 184,
+      "median_ms": 22.186670918017626,
+      "p95_ms": 23.198458179831505,
+      "peak_allocated_mib": 477.64892578125,
+      "cpu_cgroup_throttling_delta": {
+        "nr_periods": 41,
+        "nr_throttled": 1,
+        "throttled_usec": 1503
+      },
+      "classifier_models": 5,
+      "classifier_parameters_total": 117570895,
+      "pgu_parameters": 0
+    },
+    "rgb_end_to_end_5fold": {
+      "measured_images": 184,
+      "median_ms": 22.855397313833237,
+      "p95_ms": 24.43863358348608,
+      "peak_allocated_mib": 477.83642578125,
+      "cpu_cgroup_throttling_delta": {
+        "nr_periods": 43,
+        "nr_throttled": 1,
+        "throttled_usec": 15007
+      },
+      "classifier_models": 5,
+      "classifier_parameters_total": 117570895,
+      "pgu_parameters": 0
+    },
+    "one_hot_classifier_1fold": {
+      "measured_images": 184,
+      "median_ms": 4.559057764708996,
+      "p95_ms": 4.798974329605699,
+      "peak_allocated_mib": 108.1279296875,
+      "cpu_cgroup_throttling_delta": {
+        "nr_periods": 8,
+        "nr_throttled": 0,
+        "throttled_usec": 0
+      },
+      "classifier_models": 1,
+      "classifier_parameters_total": 23523587,
+      "pgu_parameters": 0
+    },
+    "one_hot_classifier_5fold": {
+      "measured_images": 184,
+      "median_ms": 22.421744652092457,
+      "p95_ms": 55.908627016469836,
+      "peak_allocated_mib": 478.0146484375,
+      "cpu_cgroup_throttling_delta": {
+        "nr_periods": 50,
+        "nr_throttled": 33,
+        "throttled_usec": 6552270
+      },
+      "classifier_models": 5,
+      "classifier_parameters_total": 117617935,
+      "pgu_parameters": 0
+    },
+    "one_hot_end_to_end_5fold": {
+      "measured_images": 184,
+      "median_ms": 28.350810520350933,
+      "p95_ms": 30.067556397989392,
+      "peak_allocated_mib": 654.85546875,
+      "cpu_cgroup_throttling_delta": {
+        "nr_periods": 53,
+        "nr_throttled": 8,
+        "throttled_usec": 68552
+      },
+      "classifier_models": 5,
+      "classifier_parameters_total": 117617935,
+      "pgu_parameters": 13397328
+    },
+    "region_gray_classifier_1fold": {
+      "measured_images": 184,
+      "median_ms": 4.562567453831434,
+      "p95_ms": 4.780015954747796,
+      "peak_allocated_mib": 108.1279296875,
+      "cpu_cgroup_throttling_delta": {
+        "nr_periods": 9,
+        "nr_throttled": 1,
+        "throttled_usec": 126148
+      },
+      "classifier_models": 1,
+      "classifier_parameters_total": 23523587,
+      "pgu_parameters": 0
+    },
+    "region_gray_classifier_5fold": {
+      "measured_images": 184,
+      "median_ms": 22.00391562655568,
+      "p95_ms": 22.916186274960637,
+      "peak_allocated_mib": 478.0146484375,
+      "cpu_cgroup_throttling_delta": {
+        "nr_periods": 41,
+        "nr_throttled": 0,
+        "throttled_usec": 0
+      },
+      "classifier_models": 5,
+      "classifier_parameters_total": 117617935,
+      "pgu_parameters": 0
+    },
+    "region_gray_end_to_end_5fold": {
+      "measured_images": 184,
+      "median_ms": 28.611209243535995,
+      "p95_ms": 30.22083081305027,
+      "peak_allocated_mib": 654.85546875,
+      "cpu_cgroup_throttling_delta": {
+        "nr_periods": 54,
+        "nr_throttled": 0,
+        "throttled_usec": 0
+      },
+      "classifier_models": 5,
+      "classifier_parameters_total": 117617935,
+      "pgu_parameters": 13397328
+    }
+  }
+}
