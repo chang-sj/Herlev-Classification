@@ -1,0 +1,63 @@
+{
+  "dataset": "Herlev",
+  "class_names": [
+    "NORMAL",
+    "LOW_GRADE",
+    "HIGH_PLUS_CANCER"
+  ],
+  "n_test": 184,
+  "test_size": 0.2,
+  "seed": 42,
+  "ensemble": "prob_avg",
+  "data_root": "/gxa2022016639/CSJ_MIDOG2025_Task2/New_Cervical_Cell_Classify/Herlev_Classify/data/Herlev/images",
+  "seg_cache": "/gxa2022016639/CSJ_MIDOG2025_Task2/New_Cervical_Cell_Classify/Herlev_Classify/seg_cache_herlev",
+  "checkpoint_dir": "/gxa2022016639/CSJ_MIDOG2025_Task2/New_Cervical_Cell_Classify/Herlev_Classify/New_Cervical_Cell_Classify_v4/checkpoints_herlev_cv",
+  "methods": {
+    "resnet_rgb": {
+      "method": "resnet_rgb",
+      "n_folds": 5,
+      "fold_test_acc": [
+        0.8478260869565217,
+        0.8641304347826086,
+        0.8315217391304348,
+        0.8260869565217391,
+        0.8315217391304348
+      ],
+      "fold_test_acc_mean": 0.8402173913043478,
+      "fold_test_acc_std": 0.01565745683792164,
+      "ensemble_strategy": "prob_avg",
+      "ensemble_test_acc": 0.8641304347826086
+    },
+    "resnet_rgb_seg": {
+      "method": "resnet_rgb_seg",
+      "n_folds": 5,
+      "fold_test_acc": [
+        0.842391304347826,
+        0.8206521739130435,
+        0.8641304347826086,
+        0.8641304347826086,
+        0.8478260869565217
+      ],
+      "fold_test_acc_mean": 0.8478260869565217,
+      "fold_test_acc_std": 0.018025134730192377,
+      "ensemble_strategy": "prob_avg",
+      "ensemble_test_acc": 0.8804347826086957
+    },
+    "resnet_rgb_seg_gray": {
+      "method": "resnet_rgb_seg_gray",
+      "n_folds": 5,
+      "fold_test_acc": [
+        0.875,
+        0.8967391304347826,
+        0.875,
+        0.8586956521739131,
+        0.8695652173913043
+      ],
+      "fold_test_acc_mean": 0.875,
+      "fold_test_acc_std": 0.013856031286936901,
+      "ensemble_strategy": "prob_avg",
+      "ensemble_test_acc": 0.9130434782608695
+    }
+  },
+  "updated_at": "2026-07-27T10:15:14.489915+00:00"
+}

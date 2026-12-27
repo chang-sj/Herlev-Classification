@@ -1,0 +1,215 @@
+{
+  "dataset": "Herlev",
+  "num_classes": 3,
+  "class_names": [
+    "NORMAL",
+    "LOW_GRADE",
+    "HIGH_PLUS_CANCER"
+  ],
+  "n_samples": 917,
+  "n_cv_pool": 733,
+  "n_test": 184,
+  "test_size": 0.2,
+  "n_folds": 5,
+  "seed": 42,
+  "data_root": "/gxa2022016639/CSJ_MIDOG2025_Task2/New_Cervical_Cell_Classify/Herlev_Classify/data/Herlev/images",
+  "seg_cache": "/gxa2022016639/CSJ_MIDOG2025_Task2/New_Cervical_Cell_Classify/Herlev_Classify/seg_cache_herlev",
+  "label_counts_all": {
+    "NORMAL": 242,
+    "LOW_GRADE": 182,
+    "HIGH_PLUS_CANCER": 493
+  },
+  "label_counts_cv_pool": {
+    "NORMAL": 193,
+    "LOW_GRADE": 146,
+    "HIGH_PLUS_CANCER": 394
+  },
+  "label_counts_test": {
+    "NORMAL": 49,
+    "LOW_GRADE": 36,
+    "HIGH_PLUS_CANCER": 99
+  },
+  "methods": {
+    "resnet_rgb": {
+      "method": "resnet_rgb",
+      "n_folds": 5,
+      "folds": [
+        {
+          "best_val_acc": 0.891156462585034,
+          "best_epoch": 31,
+          "stopped_epoch": 61,
+          "fold": 0,
+          "n_train": 586,
+          "n_val": 147,
+          "checkpoint": "/gxa2022016639/CSJ_MIDOG2025_Task2/New_Cervical_Cell_Classify/Herlev_Classify/New_Cervical_Cell_Classify_v4/checkpoints_herlev_cv/resnet_rgb/fold0.pth"
+        },
+        {
+          "best_val_acc": 0.891156462585034,
+          "best_epoch": 21,
+          "stopped_epoch": 51,
+          "fold": 1,
+          "n_train": 586,
+          "n_val": 147,
+          "checkpoint": "/gxa2022016639/CSJ_MIDOG2025_Task2/New_Cervical_Cell_Classify/Herlev_Classify/New_Cervical_Cell_Classify_v4/checkpoints_herlev_cv/resnet_rgb/fold1.pth"
+        },
+        {
+          "best_val_acc": 0.8843537414965986,
+          "best_epoch": 17,
+          "stopped_epoch": 47,
+          "fold": 2,
+          "n_train": 586,
+          "n_val": 147,
+          "checkpoint": "/gxa2022016639/CSJ_MIDOG2025_Task2/New_Cervical_Cell_Classify/Herlev_Classify/New_Cervical_Cell_Classify_v4/checkpoints_herlev_cv/resnet_rgb/fold2.pth"
+        },
+        {
+          "best_val_acc": 0.8698630136986302,
+          "best_epoch": 17,
+          "stopped_epoch": 47,
+          "fold": 3,
+          "n_train": 587,
+          "n_val": 146,
+          "checkpoint": "/gxa2022016639/CSJ_MIDOG2025_Task2/New_Cervical_Cell_Classify/Herlev_Classify/New_Cervical_Cell_Classify_v4/checkpoints_herlev_cv/resnet_rgb/fold3.pth"
+        },
+        {
+          "best_val_acc": 0.8972602739726028,
+          "best_epoch": 15,
+          "stopped_epoch": 45,
+          "fold": 4,
+          "n_train": 587,
+          "n_val": 146,
+          "checkpoint": "/gxa2022016639/CSJ_MIDOG2025_Task2/New_Cervical_Cell_Classify/Herlev_Classify/New_Cervical_Cell_Classify_v4/checkpoints_herlev_cv/resnet_rgb/fold4.pth"
+        }
+      ],
+      "val_acc_mean": 0.8867579908675799,
+      "val_acc_std": 0.010490611587197057,
+      "val_acc_per_fold": [
+        0.891156462585034,
+        0.891156462585034,
+        0.8843537414965986,
+        0.8698630136986302,
+        0.8972602739726028
+      ]
+    },
+    "resnet_rgb_seg": {
+      "method": "resnet_rgb_seg",
+      "n_folds": 5,
+      "folds": [
+        {
+          "best_val_acc": 0.891156462585034,
+          "best_epoch": 32,
+          "stopped_epoch": 62,
+          "fold": 0,
+          "n_train": 586,
+          "n_val": 147,
+          "checkpoint": "/gxa2022016639/CSJ_MIDOG2025_Task2/New_Cervical_Cell_Classify/Herlev_Classify/New_Cervical_Cell_Classify_v4/checkpoints_herlev_cv/resnet_rgb_seg/fold0.pth"
+        },
+        {
+          "best_val_acc": 0.8843537414965986,
+          "best_epoch": 72,
+          "stopped_epoch": 100,
+          "fold": 1,
+          "n_train": 586,
+          "n_val": 147,
+          "checkpoint": "/gxa2022016639/CSJ_MIDOG2025_Task2/New_Cervical_Cell_Classify/Herlev_Classify/New_Cervical_Cell_Classify_v4/checkpoints_herlev_cv/resnet_rgb_seg/fold1.pth"
+        },
+        {
+          "best_val_acc": 0.9183673469387755,
+          "best_epoch": 12,
+          "stopped_epoch": 42,
+          "fold": 2,
+          "n_train": 586,
+          "n_val": 147,
+          "checkpoint": "/gxa2022016639/CSJ_MIDOG2025_Task2/New_Cervical_Cell_Classify/Herlev_Classify/New_Cervical_Cell_Classify_v4/checkpoints_herlev_cv/resnet_rgb_seg/fold2.pth"
+        },
+        {
+          "best_val_acc": 0.8835616438356164,
+          "best_epoch": 25,
+          "stopped_epoch": 55,
+          "fold": 3,
+          "n_train": 587,
+          "n_val": 146,
+          "checkpoint": "/gxa2022016639/CSJ_MIDOG2025_Task2/New_Cervical_Cell_Classify/Herlev_Classify/New_Cervical_Cell_Classify_v4/checkpoints_herlev_cv/resnet_rgb_seg/fold3.pth"
+        },
+        {
+          "best_val_acc": 0.9041095890410958,
+          "best_epoch": 27,
+          "stopped_epoch": 57,
+          "fold": 4,
+          "n_train": 587,
+          "n_val": 146,
+          "checkpoint": "/gxa2022016639/CSJ_MIDOG2025_Task2/New_Cervical_Cell_Classify/Herlev_Classify/New_Cervical_Cell_Classify_v4/checkpoints_herlev_cv/resnet_rgb_seg/fold4.pth"
+        }
+      ],
+      "val_acc_mean": 0.8963097567794241,
+      "val_acc_std": 0.014827270425412936,
+      "val_acc_per_fold": [
+        0.891156462585034,
+        0.8843537414965986,
+        0.9183673469387755,
+        0.8835616438356164,
+        0.9041095890410958
+      ]
+    },
+    "resnet_rgb_seg_gray": {
+      "method": "resnet_rgb_seg_gray",
+      "n_folds": 5,
+      "folds": [
+        {
+          "best_val_acc": 0.9047619047619048,
+          "best_epoch": 41,
+          "stopped_epoch": 71,
+          "fold": 0,
+          "n_train": 586,
+          "n_val": 147,
+          "checkpoint": "/gxa2022016639/CSJ_MIDOG2025_Task2/New_Cervical_Cell_Classify/Herlev_Classify/New_Cervical_Cell_Classify_v4/checkpoints_herlev_cv/resnet_rgb_seg_gray/fold0.pth"
+        },
+        {
+          "best_val_acc": 0.9047619047619048,
+          "best_epoch": 72,
+          "stopped_epoch": 100,
+          "fold": 1,
+          "n_train": 586,
+          "n_val": 147,
+          "checkpoint": "/gxa2022016639/CSJ_MIDOG2025_Task2/New_Cervical_Cell_Classify/Herlev_Classify/New_Cervical_Cell_Classify_v4/checkpoints_herlev_cv/resnet_rgb_seg_gray/fold1.pth"
+        },
+        {
+          "best_val_acc": 0.9455782312925171,
+          "best_epoch": 21,
+          "stopped_epoch": 51,
+          "fold": 2,
+          "n_train": 586,
+          "n_val": 147,
+          "checkpoint": "/gxa2022016639/CSJ_MIDOG2025_Task2/New_Cervical_Cell_Classify/Herlev_Classify/New_Cervical_Cell_Classify_v4/checkpoints_herlev_cv/resnet_rgb_seg_gray/fold2.pth"
+        },
+        {
+          "best_val_acc": 0.8972602739726028,
+          "best_epoch": 32,
+          "stopped_epoch": 62,
+          "fold": 3,
+          "n_train": 587,
+          "n_val": 146,
+          "checkpoint": "/gxa2022016639/CSJ_MIDOG2025_Task2/New_Cervical_Cell_Classify/Herlev_Classify/New_Cervical_Cell_Classify_v4/checkpoints_herlev_cv/resnet_rgb_seg_gray/fold3.pth"
+        },
+        {
+          "best_val_acc": 0.8972602739726028,
+          "best_epoch": 32,
+          "stopped_epoch": 62,
+          "fold": 4,
+          "n_train": 587,
+          "n_val": 146,
+          "checkpoint": "/gxa2022016639/CSJ_MIDOG2025_Task2/New_Cervical_Cell_Classify/Herlev_Classify/New_Cervical_Cell_Classify_v4/checkpoints_herlev_cv/resnet_rgb_seg_gray/fold4.pth"
+        }
+      ],
+      "val_acc_mean": 0.9099245177523064,
+      "val_acc_std": 0.02028089357010837,
+      "val_acc_per_fold": [
+        0.9047619047619048,
+        0.9047619047619048,
+        0.9455782312925171,
+        0.8972602739726028,
+        0.8972602739726028
+      ]
+    }
+  },
+  "updated_at": "2026-07-25T17:06:05.063346+00:00"
+}
