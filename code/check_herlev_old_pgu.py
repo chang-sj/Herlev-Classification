@@ -84,7 +84,7 @@ def main():
     parser.add_argument("--weights", type=Path, required=True)
     parser.add_argument("--old-cache", type=Path, required=True)
     parser.add_argument("--data-dir", type=Path, default=pgu_root / "data/Pdata")
-    parser.add_argument("--manifest", type=Path, default=ROOT.parent / "results/r4/splits/classify_split_manifest.json")
+    parser.add_argument("--manifest", type=Path, default=ROOT.parent / "results/evaluation/splits/classify_split_manifest.json")
     parser.add_argument("--out-root", type=Path, default=ROOT / "revision_remaining/old_pgu_check")
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--input-size", type=int)

@@ -29,7 +29,7 @@ METHODS = {
 
 def parse_args():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--manifest", type=Path, default=Path("../results/r4/splits/classify_split_manifest.json"))
+    parser.add_argument("--manifest", type=Path, default=Path("../results/evaluation/splits/classify_split_manifest.json"))
     parser.add_argument("--data-root", type=Path, default=Path("data/Herlev/images"))
     parser.add_argument("--seg-cache", type=Path, help=f"Extracted expert-mask cache (default: {EXPERT_CACHE}).")
     parser.add_argument("--checkpoint-dir", type=Path, help=f"Extracted expert CV checkpoints (default: {EXPERT_CV}).")

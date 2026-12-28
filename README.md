@@ -6,25 +6,25 @@ The repository contains the code, run instructions, and the computed results. He
 
 ## Verify the reported results
 
-The [reproduction guide](R4_REPRODUCIBILITY.md) maps the manuscript tables to the evaluation files and commands. The [Herlev split and fold assignments](results/r4/splits/) fix the 184 test images and the five folds in the 733-image development pool.
+The [reproduction guide](REPRODUCIBILITY.md) maps the manuscript tables to the evaluation files and commands. The [Herlev split and fold assignments](results/evaluation/splits/) fix the 184 test images and the five folds in the 733-image development pool.
 
 To check the archived results from the repository root, run the following commands with Python 3.11. This check uses NumPy and requires no images, weights or GPU.
 
 ```bash
 python -m pip install numpy
-python -B code/check_r4_results.py
+python -B code/check_results.py
 ```
 
 | Experiment | Evaluation files |
 | --- | --- |
-| Expert masks, Tables 6–8 | [Per-image predictions and paired statistics](results/r4/revision_expert_s42/) |
-| Matched fine-tuning and SWA | [Predictions from the same training trajectory](results/r4/revision_swa_matched_s42/) |
-| Region-mean ablation and repeated training, Table 9 | [Ablation and seeds 42, 43 and 44](results/r4/revision_remaining/) |
-| Predicted masks, Tables 10–11 | [PGU-trained ensemble](results/pgu_ensemble.json), [SWA](results/pgu_gray_swa.json), [test-time mask substitution](results/deploy_gap.json) and [segmentation overlap](results/r4/pgu_original/) |
-| External evaluation, Table 12 | [CCCID predictions and summary](results/r4/cccid/) |
-| Inference performance, Table 13 | [Per-image latency and benchmark settings](results/r4/timing/) |
+| Expert masks, Tables 6–8 | [Per-image predictions and paired statistics](results/evaluation/revision_expert_s42/) |
+| Matched fine-tuning and SWA | [Predictions from the same training trajectory](results/evaluation/revision_swa_matched_s42/) |
+| Region-mean ablation and repeated training, Table 9 | [Ablation and seeds 42, 43 and 44](results/evaluation/revision_remaining/) |
+| Predicted masks, Tables 10–11 | [PGU-trained ensemble](results/pgu_ensemble.json), [SWA](results/pgu_gray_swa.json), [test-time mask substitution](results/deploy_gap.json) and [segmentation overlap](results/evaluation/pgu_original/) |
+| External evaluation, Table 12 | [CCCID predictions and summary](results/evaluation/cccid/) |
+| Inference performance, Table 13 | [Per-image latency and benchmark settings](results/evaluation/timing/) |
 
-The [validation-selected PGU experiment](results/r4/validation_check/) uses a separate segmentation checkpoint. For Tables 10 and 11, the [prediction exporter](code/export_r4_pgu_predictions.py) uses the original classifier checkpoints and PGU masks. The checker reports the availability of these classification files separately.
+The [validation-selected PGU experiment](results/evaluation/validation_check/) uses a separate segmentation checkpoint. Tables 10 and 11 use the archived classification summaries. The optional [prediction exporter](code/export_pgu_predictions.py) requires the original classifier checkpoints and PGU masks.
 
 ## Layout
 

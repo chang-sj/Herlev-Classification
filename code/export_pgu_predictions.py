@@ -2,7 +2,7 @@
 import argparse
 from pathlib import Path
 import export_herlev_revision_predictions as expert
-from check_r4_results import COUNTS, R
+from check_results import COUNTS, R
 
 
 def main():

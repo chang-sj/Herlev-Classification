@@ -267,7 +267,7 @@ def benchmark(args):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--manifest", type=Path, default=ROOT.parent / "results/r4/splits/classify_split_manifest.json")
+    p.add_argument("--manifest", type=Path, default=ROOT.parent / "results/evaluation/splits/classify_split_manifest.json")
     p.add_argument("--data-root", type=Path, default=ROOT / "data/Herlev/images")
     p.add_argument("--expert-cache", type=Path)
     p.add_argument("--expert-cv", type=Path)

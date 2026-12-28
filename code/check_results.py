@@ -1,4 +1,4 @@
-"""Check the archived R4 evaluation files without loading images or models."""
+"""Check the archived evaluation files without loading images or models."""
 import argparse
 import csv
 import json
@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1] / 'results'
-R = ROOT / 'r4'
+R = ROOT / 'evaluation'
 CC = 'cccid_external_predictions.csv'
 PGU = 'train_PG_256/best_model.pth'
 COUNTS = {'table10': [159,161,165,168], 'table11': [160,167,167]}
@@ -147,10 +147,10 @@ def check():
         if p.exists():
             scores=predictions(p,(['rgb'] if key=='table10' else [])+['one_hot','region_gray','original_swa'])
             require([int((a.argmax(1)==y).sum()) for a in scores.values()]==COUNTS[key],key)
-        print(key,'summary OK,', 'CSV OK' if p.exists() else 'classification CSV pending')
+        print(key, 'summary and CSV OK' if p.exists() else 'summary OK (no per-image classification CSV in archive)')
     external()
     path=R/'cccid'/CC
-    print('Table 12 summary OK,',external(path) if path.exists() else 'CSV pending')
+    print('Table 12 summary OK,',external(path) if path.exists() else 'no classification CSV in archive')
     timings=read(R/'timing/inference_times_per_image.csv')
     scenarios=load(R/'timing/inference_benchmark_summary.json')['scenarios']
     require(len(timings)==9*184 and len(scenarios)==9,'timing rows')
